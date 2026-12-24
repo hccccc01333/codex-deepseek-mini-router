@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">DeepSeek Mini-Router routing architecture</title>
+  <desc id="arch-desc">A DeepSeek session routes by model: deepseek-v4-pro gets the official Minimal one-sentence anchor and deepseek-v4-flash gets the decide-and-verify contract. spec and react are env-forced experimental controls. Delivery uses hooks as the main channel, the skill as fallback, and an audit log.</desc>
+
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1280" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07101F"/>
+      <stop offset="1" stop-color="#0D1934"/>
+    </linearGradient>
+    <linearGradient id="archBorder" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#27406B"/>
+      <stop offset="0.5" stop-color="#4D6BFE"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="archGlowBlue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4D6BFE" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#4D6BFE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="archGlowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="archDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#A9C4FF" opacity="0.11"/>
+    </pattern>
+    <clipPath id="archClip">
+      <rect width="1280" height="500" rx="28"/>
+    </clipPath>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#6E8DFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#34CDE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <style>
+      .sans { font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .mono { font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#archClip)">
+    <rect width="1280" height="500" fill="url(#archBg)"/>
+    <rect width="1280" height="500" fill="url(#archDots)"/>
+    <circle cx="1060" cy="90" r="260" fill="url(#archGlowBlue)"/>
+    <circle cx="700" cy="480" r="240" fill="url(#archGlowCyan)"/>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1278.5" height="498.5" rx="27.25" fill="none" stroke="url(#archBorder)" stroke-width="1.5"/>
+
+  <!-- Heading -->
+  <text class="sans" x="40" y="51" fill="#F5F8FF" font-size="29" font-weight="800" letter-spacing="-0.7">Routing, in one picture</text>
+  <text class="sans" x="40" y="80" fill="#93ACD7" font-size="14.5" font-weight="500">One DeepSeek session · one locked contract · two delivery channels</text>
+
+  <g transform="translate(1148 42)">
+    <rect width="92" height="26" rx="13" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.35"/>
+    <circle cx="16" cy="13" r="3" fill="#34D399"/>
+    <text class="sans" x="26" y="17" fill="#9CEBD0" font-size="10.5" font-weight="700" letter-spacing="1.0">AUTO FIRST</text>
+  </g>
+
+  <!-- Session model card -->
+  <rect x="40" y="118" width="220" height="300" rx="20" fill="#0D1B36" fill-opacity="0.9" stroke="#2A4775" stroke-width="1.2"/>
+  <text class="sans" x="62" y="148" fill="#7C9AD0" font-size="11.5" font-weight="700" letter-spacing="1.7">01 · SESSION</text>
+  <text class="sans" x="62" y="180" fill="#F1F5FF" font-size="19.5" font-weight="700">DeepSeek in Codex</text>
+
+  <rect x="58" y="198" width="184" height="42" rx="12" fill="#4D6BFE" fill-opacity="0.14" stroke="#4D6BFE" stroke-opacity="0.46"/>
+  <circle cx="73" cy="219" r="3.2" fill="#7E97FF"/>
+  <text class="mono" x="84" y="224" fill="#DCE6FF" font-size="13.5" font-weight="600">deepseek-v4-pro</text>
+
+  <rect x="58" y="250" width="184" height="42" rx="12" fill="#22D3EE" fill-opacity="0.09" stroke="#22D3EE" stroke-opacity="0.36"/>
+  <circle cx="73" cy="271" r="3.2" fill="#22D3EE"/>
+  <text class="mono" x="84" y="276" fill="#DDF9FF" font-size="13.5" font-weight="600">deepseek-v4-flash</text>
+
+  <path d="M62 318H238" stroke="#29456E" stroke-width="1"/>
+  <text class="sans" x="62" y="344" fill="#9DB4DA" font-size="13" font-weight="500">Desktop / CLI</text>
+  <text class="sans" x="62" y="366" fill="#7F98C2" font-size="12.5" font-weight="500">Official Responses API</text>
+
+  <g transform="translate(62 384)">
+    <rect width="132" height="22" rx="11" fill="#122746" stroke="#294B7E" stroke-opacity="0.8"/>
+    <text class="sans" x="66" y="15" text-anchor="middle" fill="#8EAEDD" font-size="10.5" font-weight="600" letter-spacing="0.7">per-thread lock</text>
+  </g>
+
+  <!-- Mode resolver card -->
+  <rect x="304" y="118" width="230" height="300" rx="20" fill="#0D1B36" fill-opacity="0.9" stroke="#2A4775" stroke-width="1.2"/>
+  <text class="sans" x="322" y="148" fill="#7C9AD0" font-size="11.5" font-weight="700" letter-spacing="1.7">02 · RESOLVE</text>
+  <text class="sans" x="322" y="180" fill="#F1F5FF" font-size="19" font-weight="700">Pick one contract</text>
+
+  <rect x="320" y="200" width="198" height="58" rx="12" fill="#13264A" stroke="#2B4A7D" stroke-width="1"/>
+  <text class="sans" x="334" y="222" fill="#88A7DE" font-size="10.5" font-weight="700" letter-spacing="1.05">1 · MODEL → AUTO</text>
+  <text class="sans" x="334" y="244" fill="#DAE5FF" font-size="13" font-weight="600">Pro: Minimal · Flash: v4</text>
+
+  <rect x="320" y="268" width="198" height="58" rx="12" fill="#13264A" stroke="#2B4A7D" stroke-width="1"/>
+  <text class="sans" x="334" y="290" fill="#88A7DE" font-size="10.5" font-weight="700" letter-spacing="1.05">2 · ENV → FORCE</text>
+  <text class="sans" x="334" y="312" fill="#DAE5FF" font-size="13" font-weight="600">overrides model auto</text>
+
+  <rect x="320" y="338" width="198" height="32" rx="9" fill="#0D1B36" stroke="#29466E" stroke-width="1"/>
+  <text class="mono" x="329" y="359" fill="#8EAADB" font-size="11">auto · spec · react · flash</text>
+
+  <circle cx="329" cy="396" r="3.2" fill="#34D399"/>
+  <text class="sans" x="340" y="400" fill="#9CEBD0" font-size="10.5" font-weight="700" letter-spacing="1.15">LOCKED PER SESSION</text>
+
+  <!-- Connector: session -> resolver -->
+  <path d="M260 270H297" fill="none" stroke="#6E8DFF" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+  <circle cx="272" cy="270" r="3.2" fill="#6E8DFF"/>
+
+  <!-- Connector: resolver -> contracts (branching bus) -->
+  <g fill="none" stroke="#5478C3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M534 270H554"/>
+    <path d="M554 207V381"/>
+    <path d="M554 207H566" marker-end="url(#arrowBlue)"/>
+    <path d="M554 301H566" marker-end="url(#arrowCyan)"/>
+    <path d="M554 381H566" marker-end="url(#arrowBlue)"/>
+  </g>
+  <circle cx="554" cy="270" r="3.4" fill="#4D6BFE"/>
+
+  <!-- Contract heading -->
+  <text class="sans" x="580" y="148" fill="#7C9AD0" font-size="11.5" font-weight="700" letter-spacing="1.7">03 · CONTRACT</text>
+
+  <!-- Pro contract -->
+  <rect x="580" y="164" width="348" height="86" rx="17" fill="#4D6BFE" fill-opacity="0.13" stroke="#4D6BFE" stroke-opacity="0.48" stroke-width="1.2"/>
+  <rect x="598" y="180" width="49" height="24" rx="12" fill="#4D6BFE"/>
+  <text class="sans" x="622.5" y="196.5" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="0.8">PRO</text>
+  <text class="sans" x="658" y="198" fill="#F2F6FF" font-size="17.5" font-weight="700">official Minimal anchor</text>
+  <text class="sans" x="598" y="237" fill="#C6D4F8" font-size="12.5" font-weight="500">“You are a helpful software engineer assistant.”</text>
+
+  <!-- Flash contract -->
+  <rect x="580" y="258" width="348" height="86" rx="17" fill="#22D3EE" fill-opacity="0.09" stroke="#22D3EE" stroke-opacity="0.42" stroke-width="1.2"/>
+  <rect x="598" y="274" width="61" height="24" rx="12" fill="#22D3EE"/>
+  <text class="sans" x="628.5" y="290.5" text-anchor="middle" fill="#061424" font-size="11.5" font-weight="800" letter-spacing="0.8">FLASH</text>
+  <text class="sans" x="670" y="292" fill="#F0FCFF" font-size="17.5" font-weight="700">decide &amp; verify</text>
+  <rect x="847" y="276" width="64" height="20" rx="10" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.46"/>
+  <text class="sans" x="879" y="290" text-anchor="middle" fill="#9DEDF6" font-size="9.5" font-weight="700" letter-spacing="0.45">v4 DEFAULT</text>
+  <text class="sans" x="598" y="329" fill="#B6E8F0" font-size="12.5" font-weight="500">decide → close block → concrete check → retry 1×</text>
+
+  <!-- Experimental controls -->
+  <rect x="580" y="352" width="348" height="54" rx="14" fill="#10213D" stroke="#2A4770" stroke-width="1.1"/>
+  <text class="sans" x="598" y="384" fill="#C1D0EC" font-size="13" font-weight="700">spec / react</text>
+  <text class="sans" x="700" y="384" fill="#849CC4" font-size="12" font-weight="500">env-forced A/B · experimental</text>
+
+  <!-- Connector: contracts -> delivery -->
+  <g fill="none" stroke="#5478C3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M928 207H948"/>
+    <path d="M928 301H948"/>
+    <path d="M928 380H948"/>
+    <path d="M948 207V380"/>
+  </g>
+  <path d="M948 270H974" fill="none" stroke="#34CDE0" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowCyan)"/>
+
+  <!-- Delivery card -->
+  <rect x="982" y="118" width="258" height="300" rx="20" fill="#0D1B36" fill-opacity="0.9" stroke="#2A4775" stroke-width="1.2"/>
+  <text class="sans" x="1002" y="148" fill="#7C9AD0" font-size="11.5" font-weight="700" letter-spacing="1.7">04 · DELIVERY</text>
+  <text class="sans" x="1002" y="180" fill="#F1F5FF" font-size="19" font-weight="700">Dual-channel delivery</text>
+
+  <rect x="1000" y="198" width="222" height="82" rx="14" fill="#4D6BFE" fill-opacity="0.12" stroke="#4D6BFE" stroke-opacity="0.38"/>
+  <text class="sans" x="1014" y="222" fill="#B8C8FF" font-size="11.5" font-weight="800" letter-spacing="1.3">HOOK</text>
+  <rect x="1166" y="207" width="42" height="20" rx="10" fill="#4D6BFE"/>
+  <text class="sans" x="1187" y="221" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" letter-spacing="0.5">MAIN</text>
+  <text class="sans" x="1014" y="247" fill="#D5DFF6" font-size="12.5" font-weight="600">Desktop + CLI</text>
+  <text class="sans" x="1014" y="265" fill="#9BB4DB" font-size="12" font-weight="500">developer context injection</text>
+
+  <rect x="1000" y="290" width="222" height="74" rx="14" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.34"/>
+  <text class="sans" x="1014" y="314" fill="#A7EFF8" font-size="11.5" font-weight="800" letter-spacing="1.3">SKILL</text>
+  <rect x="1134" y="299" width="74" height="20" rx="10" fill="#22D3EE" fill-opacity="0.16" stroke="#22D3EE" stroke-opacity="0.44"/>
+  <text class="sans" x="1171" y="313" text-anchor="middle" fill="#9DEDF6" font-size="9" font-weight="800" letter-spacing="0.5">FALLBACK</text>
+  <text class="sans" x="1014" y="341" fill="#A9DCE8" font-size="12" font-weight="500">same contract · reports active channel</text>
+
+  <path d="M1002 376H1220" stroke="#29456E" stroke-width="1"/>
+  <circle cx="1011" cy="397" r="3.2" fill="#34D399"/>
+  <text class="sans" x="1021" y="400.5" fill="#8EC4EA" font-size="11.5" font-weight="500">Every injection → audit log</text>
+
+  <!-- Bottom invariants bar -->
+  <rect x="40" y="438" width="1200" height="42" rx="13" fill="#0E1D38" fill-opacity="0.96" stroke="#2A4770" stroke-width="1.1"/>
+  <path d="M62 456A6.2 6.2 0 1 1 68.2 462.2" fill="none" stroke="#6E8DFF" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+  <text class="sans" x="82" y="464" fill="#B4C8EE" font-size="12.5" font-weight="600">After compaction → same contract is re-anchored</text>
+  <text class="sans" x="1216" y="464" text-anchor="end" fill="#7D96C0" font-size="12" font-weight="500">mode never flips mid-thread</text>
+</svg>
